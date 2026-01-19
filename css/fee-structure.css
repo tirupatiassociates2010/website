@@ -1,0 +1,750 @@
+ /*** Fee Structure Circular Diagram Start ***/
+.fee-structure-section {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.fee-structure-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(255, 122, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 122, 80, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.02) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.fee-left {
+    padding-right: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+.fee-headline {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: var(--bs-white);
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #ff7a50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.fee-sub-text {
+    font-size: 18px;
+    color: #cccccc;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.fee-right {
+    position: relative;
+    z-index: 1;
+}
+
+.fee-diagram-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Circular Diagram Styles */
+.circular-diagram {
+    position: relative;
+    width: 700px;
+    height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.diagram-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.center-circle {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(102, 126, 234, 0.5), 0 8px 16px rgba(102, 126, 234, 0.3);
+    border: 4px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.center-circle::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    transform: rotate(45deg) translate(-100%, -100%);
+    transition: all 0.6s ease;
+    opacity: 0;
+}
+
+.center-circle:hover::before,
+.center-circle:active::before {
+    transform: rotate(45deg) translate(100%, 100%);
+    opacity: 1;
+}
+
+.center-circle:hover,
+.center-circle:active {
+    transform: scale(1.08);
+    box-shadow: 0 25px 50px rgba(102, 126, 234, 0.6), 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+.center-circle:active {
+    transform: scale(1.02);
+}
+
+.center-icon {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.center-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Diagram Nodes */
+.diagram-node {
+    position: absolute;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+}
+
+.diagram-node.investment-node {
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.diagram-node.profits-node {
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+.diagram-node.fee-node {
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.diagram-node.net-node {
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+}
+
+.node-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.node-circle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.node-circle:hover::before {
+    opacity: 1;
+}
+
+.investment-node .node-circle {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.profits-node .node-circle {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.fee-node .node-circle {
+    background: linear-gradient(135deg, #d4ff83 0%, #fe9000 100%);
+}
+
+.net-node .node-circle {
+    background: linear-gradient(135deg, #00d4ff 0%, #090979 100%);
+}
+
+.node-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.node-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 3px;
+}
+
+.node-amount {
+    font-size: 14px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.fee-percentage {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+}
+
+.node-glow {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.3;
+    filter: blur(8px);
+    z-index: -1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.5;
+    }
+}
+
+/* Connection SVG */
+.connection-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.connection-arc {
+    stroke-width: 3;
+    fill: none;
+    stroke-dasharray: 11, 4;
+    animation: flow 3s linear infinite;
+}
+
+.arc1 {
+    animation-delay: 0s;
+}
+
+.arc2 {
+    animation-delay: 0.5s;
+}
+
+.arc3 {
+    animation-delay: 1s;
+}
+
+.arc4 {
+    animation-delay: 1.5s;
+}
+
+@keyframes flow {
+    0% {
+        stroke-dashoffset: 12;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Flow Particles */
+.flow-particle {
+    animation: particleFlow 4s linear infinite;
+}
+
+.particle1 {
+    animation-delay: 0s;
+}
+
+.particle2 {
+    animation-delay: 1s;
+}
+
+.particle3 {
+    animation-delay: 2s;
+}
+
+@keyframes particleFlow {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    10% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    90% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+/* Step Indicators */
+.step-indicators {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.step-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.step-dot.active {
+    background: var(--bs-primary);
+    transform: scale(1.3);
+    box-shadow: 0 0 15px rgba(255, 122, 80, 0.6);
+}
+
+/* Fee Legend */
+.fee-legend {
+    position: absolute;
+    top: 20px;
+    right: -200px;
+    width: 180px;
+    z-index: 10;
+}
+
+.legend-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.legend-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.legend-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.legend-text strong {
+    color: var(--bs-primary);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.legend-text span {
+    color: #cccccc;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Interactive Hover Effects */
+.diagram-node:hover .node-circle,
+.diagram-node:active .node-circle {
+    transform: scale(1.12);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.diagram-node:active .node-circle {
+    transform: scale(1.08);
+}
+
+.diagram-node:hover .node-glow,
+.diagram-node:active .node-glow {
+    animation-duration: 0.8s;
+    opacity: 0.6;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .fee-left {
+        padding-right: 30px;
+    }
+
+    .fee-headline {
+        font-size: 42px;
+    }
+    .center-text{
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .circular-diagram {
+        width: 350px;
+        height: 350px;
+    }
+
+    .center-circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .node-circle {
+        width: 85px;
+        height: 85px;
+    }
+
+    .fee-legend {
+        right: -150px;
+        width: 140px;
+    }
+}
+
+@media (max-width: 992px) {
+    .fee-structure-section .row {
+        text-align: center;
+    }
+
+    .fee-left {
+        padding-right: 0;
+        margin-bottom: 50px;
+    }
+
+    .fee-headline {
+        font-size: 36px;
+    }
+
+    .circular-diagram {
+        width: 300px;
+        height: 300px;
+    }
+
+    .center-circle {
+        width: 80px;
+        height: 80px;
+    }
+
+    .node-circle {
+        width: 70px;
+        height: 70px;
+    }
+
+    .fee-legend {
+        position: static;
+        margin-top: 30px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .legend-item {
+        flex: 1;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fee-structure-section {
+        padding: 60px 0;
+    }
+
+    .fee-headline {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .circular-diagram {
+        width: 250px;
+        height: 250px;
+    }
+
+    .center-circle {
+        width: 70px;
+        height: 70px;
+    }
+
+    .center-icon {
+        font-size: 24px;
+    }
+
+    .center-text {
+        font-size: 12px;
+    }
+
+    .node-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    .node-icon {
+        font-size: 18px;
+    }
+    .center-text{
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .node-label {
+        font-size: 5px;
+    }
+
+    .node-amount {
+        font-size: 8px;
+    }
+
+    .diagram-node.investment-node {
+        top: 30px;
+    }
+
+    .diagram-node.profits-node {
+        right: 30px;
+    }
+
+    .diagram-node.fee-node {
+        bottom: 30px;
+    }
+
+    .diagram-node.net-node {
+        left: 30px;
+    }
+
+    .fee-legend {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .legend-item {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 576px) {
+    .circular-diagram {
+        width: 200px;
+        height: 200px;
+        margin-right: 50px;
+    }
+
+    .center-circle {
+        width: 75px;
+        height: 75px;
+         
+    }
+    .center-text {
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.1;
+        padding: none;
+    }
+    .center-icon {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+    
+
+    .node-circle {
+        width: 70px;
+        height: 70px;
+        margin: -25px;
+    }
+
+    .step-indicators {
+        bottom: -30px;
+        gap: 8px;
+    }
+
+    .step-dot {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fee-structure-section .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .fee-left {
+        margin-bottom: 40px;
+    }
+
+    .fee-structure-section {
+        padding: 40px 0;
+    }
+
+    .fee-headline {
+        font-size: 28px;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    .fee-sub-text {
+        font-size: 16px;
+        margin-bottom: 25px;
+        line-height: 1.5;
+    }
+
+    .circular-diagram {
+        width: 280px;
+        height: 280px;
+    }
+
+    .center-circle {
+        width: 80px;
+        height: 80px;
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        border: 3px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .center-icon {
+        font-size: 20px;
+        margin-bottom: 3px;
+    }
+
+    .center-text {
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    .node-circle {
+        width: 65px;
+        height: 65px;
+        padding: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .node-icon {
+        font-size: 16px;
+        margin-bottom: 2px;
+    }
+
+    .node-label {
+        font-size: 9px;
+        font-weight: 500;
+        margin-bottom: 1px;
+        line-height: 1.1;
+    }
+
+    .node-amount {
+        font-size: 10px;
+        font-weight: 700;
+        margin-bottom: 1px;
+        line-height: 1.1;
+    }
+
+    .fee-percentage {
+        font-size: 8px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .fee-legend {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 30px;
+        align-items: center;
+    }
+
+    .legend-item {
+        padding: 15px;
+        max-width: 280px;
+        width: 100%;
+    }
+
+    .legend-icon {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .legend-text strong {
+        font-size: 13px;
+        margin-bottom: 3px;
+    }
+
+    .legend-text span {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .step-indicators {
+        bottom: -25px;
+    }
+
+    .step-dot {
+        width: 8px;
+        height: 8px;
+    }
+}
